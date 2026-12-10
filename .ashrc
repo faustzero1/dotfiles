@@ -1,0 +1,5 @@
+# user@host dim | path bold | $ merah
+PS1='\[\e[90m\]\h\[\e[0m\] \[\e[1;37m\]\w\[\e[0m\] \[\e[31m\]$\[\e[0m\] '
+
+alias ls='ls --color=auto'
+alias ll='ls -lh --color=auto'
