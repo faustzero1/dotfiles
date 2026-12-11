@@ -48,6 +48,10 @@ The palette lives in `st`'s `config.h` as colours 0–15. `tmux` only references
 Existing files are moved to `<name>.bak` first.
 With `-l`, do not move or delete the repo: the links point into it.
 
+### Wallpaper
+
+move the wallpaper image file in assets directory folder to ```~/.local/share/wall/fz1-lockup-1920x1080.png``` 
+
 > [!NOTE]
 > `install.sh` moves any existing file to `<name>.bak` before linking.
 > `.Xmodmap` is specific to my ThinkPad X13. On other machines, remove it

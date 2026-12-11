@@ -21,5 +21,8 @@ exec dbus-run-session sh -c '
 	# it gets overwritten when X loads the default keymap.
 	[ -r "$HOME/.Xmodmap" ] && (sleep 2; xmodmap "$HOME/.Xmodmap") &
 
+	# Wallpaper
+	feh --no-fehbg --bg-center ~/.local/share/wall/fz1-lockup-1920x1080.png &
+
 	exec dwm
 '
