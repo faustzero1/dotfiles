@@ -3,12 +3,10 @@
 # Load user environment.
 [ -r "$HOME/.profile" ] && . "$HOME/.profile"
 
-[ -f "$HOME/.Xmodmap" ] && xmodmap "$HOME/.Xmodmap"
 
 export QT_QPA_PLATFORMTHEME=qt6ct
 export XDG_DATA_DIRS="${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
 
-xmodmap "$HOME/.Xmodmap"
 
 # Fix dpi
 xrdb -merge ~/.Xresources
@@ -20,6 +18,7 @@ exec dbus-run-session sh -c '
 	/usr/bin/wireplumber &
 	slstatus &
 	url-bridge &
+	(sleep 2; xmodmap "$HOME/.Xmodmap") &
 
 	exec dwm
 '

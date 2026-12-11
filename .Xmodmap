@@ -1,0 +1,3 @@
+clear shift
+keycode 62 = Up
+add shift = Shift_L
