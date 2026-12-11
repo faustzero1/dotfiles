@@ -28,23 +28,30 @@ The palette lives in `st`'s `config.h` as colours 0–15. `tmux` only references
 
 | File | Does |
 |---|---|
-| `.profile` | Login environment; points `ash` to `.ashrc` via `$ENV` |
-| `.ashrc` | Prompt (`host` dim · `path` bold · `$` red) and `ls` colours |
+| `.profile` | Login environment: PATH, XDG dirs; points `ash` to `.ashrc` via `$ENV` |
+| `.ashrc` | Prompt (`host` dim · `path` bold · `$` red), aliases, `GPG_TTY` |
 | `.tmux.conf` | Status bar, window list and pane borders in the palette |
-| `.xinitrc` | X session startup |
-| `install.sh` | Symlinks every file above into `$HOME` |
+| `.xinitrc` | X session: PipeWire, slstatus and dwm inside one D-Bus session |
+| `.Xmodmap` | ThinkPad X13 only: Right Shift → Up (the physical Up key is broken) |
+| `.local/bin/ramclean` | Drop page cache + `free -h`; from dmenu it opens itself in `st` |
+| `install.sh` | Symlinks every file above into `$HOME`, backs up existing files to `.bak` |
 
 ## Install
 
 ```sh
-git clone https://github.com/faustzero1/dotfiles.git ~/dotfiles
-cd ~/dotfiles
-./install.sh
+    git clone https://github.com/faustzero1/dotfiles.git ~/dotfiles
+    cd ~/dotfiles
+    ./install.sh        # copy: your own files, safe to edit
+    ./install.sh -l     # link: for hacking on the repo itself
 ```
 
-> [!WARNING]
-> `install.sh` uses `ln -sf` and **overwrites** existing files in `$HOME`.
-> Back up your own `.profile`, `.ashrc`, `.tmux.conf` and `.xinitrc` first.
+Existing files are moved to `<name>.bak` first.
+With `-l`, do not move or delete the repo: the links point into it.
+
+> [!NOTE]
+> `install.sh` moves any existing file to `<name>.bak` before linking.
+> `.Xmodmap` is specific to my ThinkPad X13. On other machines, remove it
+> from the list in `install.sh`.
 
 Edit files inside `~/dotfiles`. The symlinks make every change live immediately.
 
