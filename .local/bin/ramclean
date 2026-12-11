@@ -1,0 +1,8 @@
+#!/bin/sh
+# launched from dmenu (no terminal)? reopen inside st
+if [ ! -t 0 ]; then
+	exec st -e sh -c "\"$0\"; printf 'Enter to close'; read -r _"
+fi
+sync
+echo 3 | doas tee /proc/sys/vm/drop_caches >/dev/null
+free -h
