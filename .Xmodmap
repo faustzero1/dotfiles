@@ -1,3 +1,6 @@
+! ~/.Xmodmap: ONLY USE IF YOU HAVE BROKEN UP ARROW KEY!!!.
+! The physical Up arrow key is broken, so Right Shift (keycode 62)
+! becomes Up. Left Shift keeps working as Shift.
 clear shift
 keycode 62 = Up
 add shift = Shift_L
