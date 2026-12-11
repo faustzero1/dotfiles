@@ -2,6 +2,8 @@
 
 Personal dotfiles for my daily driver: **Alpine Linux** · busybox `ash` · [`st`](https://github.com/faustzero1/st) · `tmux`.
 
+![st + tmux in daily use: vi, htop, git status and ls with the FaustZero.One palette](assets/work.png)
+
 No systemd. No framework. No plugin manager. Just plain files and one symlink script.
 
 ![FaustZero.One palette](assets/palette.svg)
