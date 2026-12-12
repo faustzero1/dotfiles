@@ -33,6 +33,7 @@ The palette lives in `st`'s `config.h` as colours 0–15. `tmux` only references
 | `.tmux.conf` | Status bar, window list and pane borders in the palette |
 | `.xinitrc` | X session: PipeWire, slstatus and dwm inside one D-Bus session |
 | `.Xmodmap` | ThinkPad X13 only: Right Shift → Up (the physical Up key is broken) |
+| `.config/btop/` | btop config + `faustzero1` theme: greyscale, red only when hot |
 | `.local/bin/ramclean` | Drop page cache + `free -h`; from dmenu it opens itself in `st` |
 | `install.sh` | Symlinks every file above into `$HOME`, backs up existing files to `.bak` |
 

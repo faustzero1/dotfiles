@@ -9,7 +9,8 @@ cd "$(dirname "$0")"
 mode="copy"
 [ "${1:-}" = "-l" ] && mode="link"
 
-for f in .profile .ashrc .tmux.conf .xinitrc .Xmodmap .local/bin/ramclean; do
+for f in .profile .ashrc .tmux.conf .xinitrc .Xmodmap .local/bin/ramclean \
+	.config/btop/btop.conf .config/btop/themes/faustzero1.theme; do
 	dst="$HOME/$f"
 	mkdir -p "$(dirname "$dst")"
 	if [ -e "$dst" ] && [ ! -L "$dst" ]; then
