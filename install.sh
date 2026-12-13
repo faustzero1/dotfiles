@@ -10,7 +10,9 @@ mode="copy"
 [ "${1:-}" = "-l" ] && mode="link"
 
 for f in .profile .ashrc .tmux.conf .xinitrc .Xmodmap .local/bin/ramclean \
-	.config/btop/btop.conf .config/btop/themes/faustzero1.theme; do
+	.config/btop/btop.conf .config/btop/themes/faustzero1.theme \
+	.config/kdeglobals .config/dolphinrc .config/qt6ct/qt6ct.conf \
+	.local/share/color-schemes/FaustZero1.colors; do
 	dst="$HOME/$f"
 	mkdir -p "$(dirname "$dst")"
 	if [ -e "$dst" ] && [ ! -L "$dst" ]; then
@@ -25,3 +27,10 @@ for f in .profile .ashrc .tmux.conf .xinitrc .Xmodmap .local/bin/ramclean \
 	fi
 	printf '%-6s  %s\n' "$mode" "$f"
 done
+
+# Icons: breeze-fz1 is generated from the system Breeze Dark, not stored here.
+if [ -d /usr/share/icons/breeze-dark/places ]; then
+	sh scripts/breeze-fz1.sh
+else
+	printf 'skip    breeze-fz1 (needs: apk add breeze-icons)\n'
+fi
