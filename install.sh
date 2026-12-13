@@ -9,7 +9,7 @@ cd "$(dirname "$0")"
 mode="copy"
 [ "${1:-}" = "-l" ] && mode="link"
 
-for f in .profile .ashrc .tmux.conf .xinitrc .Xmodmap .local/bin/ramclean \
+for f in .profile .ashrc .tmux.conf .xinitrc .Xmodmap .Xresources .local/bin/ramclean \
 	.config/btop/btop.conf .config/btop/themes/faustzero1.theme \
 	.config/kdeglobals .config/dolphinrc .config/qt6ct/qt6ct.conf \
 	.local/share/color-schemes/FaustZero1.colors; do
