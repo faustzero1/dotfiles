@@ -2,9 +2,11 @@
 
 Personal dotfiles for my daily driver: **Alpine Linux** · busybox `ash` · `dwm` · [`st`](https://github.com/faustzero1/st) · `tmux`.
 
-![st + tmux in daily use: vi, htop, git status and ls with the FaustZero.One palette](assets/work.png)
+![dwm with st windows in daily use: nvim, btop and a shell in the FaustZero.One palette](assets/work.png)
 
 No systemd. No framework. No plugin manager. Just plain files and one install script.
+
+![fastfetch with the FaustZero.One ridge logo: Alpine Linux, dwm, OpenRC, st](assets/fetch.png)
 
 ![FaustZero.One palette](assets/palette.svg)
 
@@ -35,15 +37,18 @@ flood the screen with the accent.
 | `.profile` | Login environment: PATH, XDG dirs; points `ash` to `.ashrc` via `$ENV` |
 | `.ashrc` | Prompt (`host` dim · `path` bold · `$` red), aliases, `GPG_TTY` |
 | `.tmux.conf` | Status bar, window list and pane borders in the palette; mouse copy goes to the X clipboard |
-| `.xinitrc` | X session: PipeWire, slstatus, wallpaper and dwm inside one D-Bus session |
+| `.xinitrc` | X session: PipeWire, slstatus, wallpaper, ssh-agent and dwm inside one D-Bus session |
 | `.Xmodmap` | ThinkPad X13 only: Right Shift → Up (the physical Up key is broken) |
+| `.Xresources` | ThinkPad X13 only: `Xft.dpi` for the 13.3" 1080p panel |
 | `.config/btop/` | btop config + `faustzero1` theme: greyscale, red only when hot |
+| `.config/fastfetch/` | fastfetch config + `ridge.txt`: the FaustZero.One ridge as an ASCII logo, red keys |
 | `.config/kdeglobals` | KDE apps: FaustZero1 colours + `breeze-fz1` icons |
 | `.config/qt6ct/qt6ct.conf` | Qt apps: Fusion style, JetBrains Mono, `breeze-fz1` icons |
 | `.config/dolphinrc` | Dolphin settings |
 | `.local/share/color-schemes/FaustZero1.colors` | The KDE colour scheme `kdeglobals` is built from |
 | `scripts/breeze-fz1.sh` | Builds `breeze-fz1`: Breeze Dark with folders baked in `#660007`, so folder previews match |
 | `.local/bin/ramclean` | Drop page cache + `free -h`; from dmenu it opens itself in `st` |
+| `.local/share/wall/` | The FaustZero.One lockup wallpaper, set by `feh` in `.xinitrc` |
 | `install.sh` | Copies or links every file above into `$HOME`, then builds `breeze-fz1` |
 
 ## Install
@@ -58,23 +63,14 @@ cd ~/dotfiles
 Existing files are moved to `<name>.bak` first.
 With `-l`, do not move or delete the repo: the links point into it.
 
-### Wallpaper
-
-```sh
-mkdir -p ~/.local/share/wall
-cp assets/fz1-lockup-1920x1080.png ~/.local/share/wall/
-```
-
-`.xinitrc` sets it with `feh` on every login.
-
 > [!NOTE]
-> `.Xmodmap` is specific to my ThinkPad X13. On other machines, remove it
-> from the list in `install.sh`.
+> `.Xmodmap` and `.Xresources` are specific to my ThinkPad X13. On other
+> machines, remove them from the list in `install.sh`.
 
 ## Requirements
 
 - POSIX `sh` (tested on busybox `ash`, Alpine Linux)
-- `tmux`, `xclip`, `feh`
+- `tmux`, `xclip`, `feh`, `fastfetch`
 - [`faustzero1/st`](https://github.com/faustzero1/st) for the palette. Any other terminal works, it will just use its own colours.
 - For the Qt/KDE theme: `qt6ct`, `breeze-icons`, JetBrains Mono
 
