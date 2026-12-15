@@ -1,0 +1,25 @@
+{
+  // FaustZero.One fetch: grey ridge, red flank, red keys
+  "logo": {
+    "type": "file",
+    "source": "~/.config/fastfetch/ridge.txt",
+    "color": { "1": "red", "2": "white" },
+    "padding": { "top": 1, "right": 4 }
+  },
+  "display": {
+    "separator": "  ",
+    "color": { "keys": "red", "title": "red" },
+    "key": { "width": 11 }
+  },
+  "modules": [
+    "title",
+    "separator",
+    { "type": "os",         "key": "OS:",       "format": "{name}" },
+    { "type": "wm",         "key": "WM:",       "format": "{pretty-name}" },
+    { "type": "initsystem", "key": "Init:",     "format": "{name}" },
+    { "type": "terminal",   "key": "Terminal:", "format": "{pretty-name}" },
+    { "type": "host",       "key": "Host:",     "format": "{family}" },
+    { "type": "cpu",        "key": "CPU:",      "format": "{name}" },
+    { "type": "memory",     "key": "Memory:",   "format": "{total}" }
+  ]
+}
