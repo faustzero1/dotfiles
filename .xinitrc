@@ -27,6 +27,11 @@ exec dbus-run-session sh -c '
 	# X access for my own user. distrobox boxes keep the hostname they
 	# were created with, so they read a stale cookie from ~/.Xauthority.
 	xhost +si:localuser:$USER >/dev/null
+
+	# startx from a TTY makes elogind label the session "tty", not "x11".
+	# RustDesk reads XDG_SESSION_TYPE and refuses to share the screen with
+	# "Unsupported display server tty, x11 expected". Override the label here.
+	export XDG_SESSION_TYPE=x11
 	
 	# Start ssh agent + dwm at the same time (ssh-agent would die with dwm after log out of X)
 	exec ssh-agent dwm
