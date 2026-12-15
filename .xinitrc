@@ -25,7 +25,7 @@ exec dbus-run-session sh -c '
 	feh --no-fehbg --bg-center ~/.local/share/wall/fz1-lockup-1920x1080.png &
 	
 	# X access for my own user. distrobox boxes keep the hostname they
-	# were created with, so their X cookie lookup fails without this.
+	# were created with, so they read a stale cookie from ~/.Xauthority.
 	xhost +si:localuser:$USER >/dev/null
 
 	exec dwm
