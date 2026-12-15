@@ -42,6 +42,7 @@ flood the screen with the accent.
 | `.Xresources` | ThinkPad X13 only: `Xft.dpi` for the 13.3" 1080p panel |
 | `.config/btop/` | btop config + `faustzero1` theme: greyscale, red only when hot |
 | `.config/fastfetch/` | fastfetch config + `ridge.txt`: the FaustZero.One ridge as an ASCII logo, red keys |
+| `.config/nvim/init.lua` | Neovim: void background, dark statusline, red mode block |
 | `.config/kdeglobals` | KDE apps: FaustZero1 colours + `breeze-fz1` icons |
 | `.config/qt6ct/qt6ct.conf` | Qt apps: Fusion style, JetBrains Mono, `breeze-fz1` icons |
 | `.config/dolphinrc` | Dolphin settings |
@@ -70,7 +71,7 @@ With `-l`, do not move or delete the repo: the links point into it.
 ## Requirements
 
 - POSIX `sh` (tested on busybox `ash`, Alpine Linux)
-- `tmux`, `xclip`, `feh`, `fastfetch`
+- `tmux`, `xclip`, `feh`, `fastfetch`, `neovim`
 - [`faustzero1/st`](https://github.com/faustzero1/st) for the palette. Any other terminal works, it will just use its own colours.
 - For the Qt/KDE theme: `qt6ct`, `breeze-icons`, JetBrains Mono
 

@@ -14,6 +14,7 @@ for f in .profile .ashrc .tmux.conf .xinitrc .Xmodmap .Xresources .local/bin/ram
 	.config/kdeglobals .config/dolphinrc .config/qt6ct/qt6ct.conf \
 	.local/share/color-schemes/FaustZero1.colors \
 	.config/fastfetch/config.jsonc .config/fastfetch/ridge.txt \
+	.config/nvim/init.lua \
 	.local/share/wall/fz1-lockup-1920x1080.png; do
 	dst="$HOME/$f"
 	mkdir -p "$(dirname "$dst")"
