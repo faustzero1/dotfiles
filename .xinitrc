@@ -27,6 +27,7 @@ exec dbus-run-session sh -c '
 	# X access for my own user. distrobox boxes keep the hostname they
 	# were created with, so they read a stale cookie from ~/.Xauthority.
 	xhost +si:localuser:$USER >/dev/null
-
-	exec dwm
+	
+	# Start ssh agent + dwm at the same time (ssh-agent would die with dwm after log out of X)
+	exec ssh-agent dwm
 '
