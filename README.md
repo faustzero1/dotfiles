@@ -50,6 +50,8 @@ flood the screen with the accent.
 | `scripts/breeze-fz1.sh` | Builds `breeze-fz1`: Breeze Dark with folders baked in `#660007`, so folder previews match |
 | `.local/bin/ramclean` | Drop page cache + `free -h`; from dmenu it opens itself in `st` |
 | `.local/share/wall/` | The FaustZero.One lockup wallpaper, set by `feh` in `.xinitrc` |
+| `etc/X11/xorg.conf.d/40-trackpoint.conf` | ThinkPad X13 only: TrackPoint accel (adaptive, `0.1`) + middle-button scroll |
+| `etc/libinput/local-overrides.quirks` | ThinkPad X13 only: Elantech TrackPoint range ×1.75 (this stick has no sysfs knobs) |
 | `install.sh` | Copies or links every file above into `$HOME`, then builds `breeze-fz1` |
 
 ## Install
@@ -67,6 +69,20 @@ With `-l`, do not move or delete the repo: the links point into it.
 > [!NOTE]
 > `.Xmodmap` and `.Xresources` are specific to my ThinkPad X13. On other
 > machines, remove them from the list in `install.sh`.
+
+### System files (ThinkPad X13 only)
+
+`install.sh` never asks for root and never touches `etc/`. These files go to
+`/etc` and only fit the X13's Elantech TrackPoint, so copy them by hand if you
+want them:
+
+```sh
+doas cp etc/X11/xorg.conf.d/40-trackpoint.conf /etc/X11/xorg.conf.d/
+doas mkdir -p /etc/libinput
+doas cp etc/libinput/local-overrides.quirks /etc/libinput/
+```
+
+Restart X afterwards.
 
 ## Requirements
 

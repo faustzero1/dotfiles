@@ -1,0 +1,4 @@
+[TrackPoint Override]
+MatchUdevType=pointingstick
+MatchName=*TrackPoint*
+AttrTrackpointMultiplier=1.75
