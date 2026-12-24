@@ -12,19 +12,26 @@ No systemd. No framework. No plugin manager. Just plain files and one install sc
 
 ## Palette
 
-Grey ridge, one red flank. **`#FF0011` is the only accent**, and it marks focus only:
-cursor, prompt `$`, active tmux window, active pane. Everything else stays muted so it
-is readable at 2 a.m. and in daylight.
+Grey ridge, one red flank. **`#FF0011` is the only accent.** On the desktop it marks
+focus: cursor, prompt `$`, active pane. The thing you are on is a solid red block with
+black text: active tmux window, nvim mode, current search match, selected btop row.
+In code it also marks keywords. Everything else is warm grey or tan, so it is readable
+at 2 a.m. and in daylight.
 
 | Role | Hex | Contrast vs bg |
 |---|---|---|
 | Background | `#000000` | — |
 | Foreground | `#d0d0d0` | 13.6 : 1 |
 | Accent | `#ff0011` | 5.3 : 1 |
-| Dim / comments | `#66666c` | 3.7 : 1 |
+| Strings, numbers | `#ccb490` | 10.5 : 1 |
+| Types | `#9c9c90` | 7.6 : 1 |
+| Comments | `#706c64` | 4.0 : 1 |
+| Punctuation, line numbers | `#606060` | 3.3 : 1 |
+| Terminal dim | `#66666c` | 3.7 : 1 |
 
-The palette lives in `st`'s `config.h` as colours 0–15. `tmux` only references
-`colour0`–`colour15`, so changing the terminal palette re-themes everything.
+The palette lives in `st`'s `config.h` as colours 0–15. `tmux` references
+`colour0`–`colour15` plus black text on the active window, so changing the terminal
+palette re-themes it. nvim, btop and fastfetch set their own hex colours.
 
 KDE/Qt apps (Dolphin) use the same ground and text. Selection is a dark red tint,
 `#660007` (11.5 : 1 under `#eeeeee` text), so a block of selected files does not
@@ -40,16 +47,16 @@ flood the screen with the accent.
 | `.xinitrc` | X session: PipeWire, slstatus, wallpaper, ssh-agent and dwm inside one D-Bus session |
 | `.Xmodmap` | ThinkPad X13 only: Right Shift → Up (the physical Up key is broken) |
 | `.Xresources` | ThinkPad X13 only: `Xft.dpi` for the 13.3" 1080p panel |
-| `.config/btop/` | btop config + `faustzero1` theme: greyscale, red only when hot |
+| `.config/btop/` | btop config + `faustzero1` theme: warm greys, red when hot, red block on the selected row |
 | `.config/fastfetch/` | fastfetch config + `ridge.txt`: the FaustZero.One ridge as an ASCII logo, red keys |
-| `.config/nvim/init.lua` | Neovim: void background, dark statusline, red mode block |
+| `.config/nvim/init.lua` | Neovim: void background, red mode block, red keywords, tan literals, no plugins |
 | `.config/kdeglobals` | KDE apps: FaustZero1 colours + `breeze-fz1` icons |
 | `.config/qt6ct/qt6ct.conf` | Qt apps: Fusion style, JetBrains Mono, `breeze-fz1` icons |
 | `.config/dolphinrc` | Dolphin settings |
 | `.local/share/color-schemes/FaustZero1.colors` | The KDE colour scheme `kdeglobals` is built from |
 | `scripts/breeze-fz1.sh` | Builds `breeze-fz1`: Breeze Dark with folders baked in `#660007`, so folder previews match |
 | `.local/bin/ramclean` | Drop page cache + `free -h`; from dmenu it opens itself in `st` |
-| `.local/share/wall/` | The FaustZero.One lockup wallpaper, set by `feh` in `.xinitrc` |
+| `.local/share/wall/` | The FaustZero.One lockup wallpaper: the ridge in halftone dots, set by `feh` in `.xinitrc` |
 | `etc/X11/xorg.conf.d/40-trackpoint.conf` | ThinkPad X13 only: TrackPoint accel (adaptive, `0.1`) + middle-button scroll |
 | `etc/libinput/local-overrides.quirks` | ThinkPad X13 only: Elantech TrackPoint range ×1.75 (this stick has no sysfs knobs) |
 | `install.sh` | Copies or links every file above into `$HOME`, then builds `breeze-fz1` |
