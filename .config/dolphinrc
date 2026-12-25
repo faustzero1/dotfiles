@@ -1,5 +1,9 @@
+MenuBar=Disabled
+
 [General]
 GlobalViewProps=false
+ShowStatusBar=FullWidth
+ShowZoomSlider=true
 Version=202
 ViewPropsTimestamp=2026,12,13,22,31,56.05
 
@@ -18,6 +22,9 @@ ToolButtonStyle=IconOnly
 
 [PreviewSettings]
 Plugins=ffmpegthumbnailer,glycin-image-rs,audiothumbnail,comicbookthumbnail,cursorthumbnail,djvuthumbnail,ebookthumbnail,directorythumbnail,pothumbnail,heif,imagethumbnail,jpegthumbnail,kraorathumbnail,windowsexethumbnail,windowsimagethumbnail,opendocumentthumbnail,glycin-svg,svgthumbnail,ffmpegthumbs
+
+[Toolbar mainToolBar]
+ToolButtonStyle=IconOnly
 
 [UiSettings]
 ColorScheme=FaustZero1
