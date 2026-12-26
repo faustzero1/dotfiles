@@ -1,96 +1,121 @@
-# dotfiles
+dotfiles - Alpine Linux desktop
+===============================
+These are the dotfiles of my daily driver: Alpine Linux, busybox ash, dwm,
+st, dmenu and tmux.
 
-Personal dotfiles for my daily driver: **Alpine Linux** · busybox `ash` · `dwm` · [`st`](https://github.com/faustzero1/st) · `tmux`.
+No systemd, no framework, no plugin manager. Plain files and one install
+script.
 
-![dwm with st windows in daily use: nvim, btop and a shell in the FaustZero.One palette](assets/work.png)
+![dwm with st windows: nvim, btop and a shell](assets/work.png)
 
-No systemd. No framework. No plugin manager. Just plain files and one install script.
 
-![fastfetch with the FaustZero.One ridge logo: Alpine Linux, dwm, OpenRC, st](assets/fetch.png)
+Palette
+-------
+Near-black ground, warm greys, one red. Same colours as
+<https://faustzero.one>.
 
-![FaustZero.One palette](assets/palette.svg)
+![the 16 terminal colours](assets/palette.svg)
 
-## Palette
+                                contrast on background
+    background      #0a0a0a
+    foreground      #e8e6e1     15.9 : 1
+    red             #ff0011      5.0 : 1
+    dim             #6b6761      3.5 : 1
 
-Grey ridge, one red flank. **`#FF0011` is the only accent**, and it marks focus only:
-cursor, prompt `$`, active tmux window, active pane. Everything else stays muted so it
-is readable at 2 a.m. and in daylight.
+Red marks focus: the cursor, the prompt $, the active dwm tag and window
+border, the active tmux window and pane, the nvim mode block. btop uses it for
+high load, fastfetch for its keys.
 
-| Role | Hex | Contrast vs bg |
-|---|---|---|
-| Background | `#000000` | — |
-| Foreground | `#d0d0d0` | 13.6 : 1 |
-| Accent | `#ff0011` | 5.3 : 1 |
-| Dim / comments | `#66666c` | 3.7 : 1 |
+Where the colours live:
+- st, dwm and dmenu: in the config.h of each repo
+- tmux, the ash prompt and fastfetch: no palette of their own, they use the
+  terminal colours of st
+- btop and nvim: the background of st, their own neutral greys
+- KDE apps: black ground, selected files in dark red (#660007)
 
-The palette lives in `st`'s `config.h` as colours 0–15. `tmux` only references
-`colour0`–`colour15`, so changing the terminal palette re-themes everything.
 
-KDE/Qt apps (Dolphin) use the same ground and text. Selection is a dark red tint,
-`#660007` (11.5 : 1 under `#eeeeee` text), so a block of selected files does not
-flood the screen with the accent.
+Files
+-----
+Shell and X:
 
-## What's inside
+    .profile        login environment: PATH, XDG dirs, $ENV
+    .ashrc          prompt, aliases, GPG_TTY
+    .xinitrc        X session: PipeWire, slstatus, wallpaper, ssh-agent, dwm
+    .Xmodmap        Right Shift becomes Up (X13 only, broken Up key)
+    .Xresources     DPI and font rendering (X13 only, 13.3" 1080p)
+    .tmux.conf      status bar, pane borders, copy to the X clipboard
 
-| File | Does |
-|---|---|
-| `.profile` | Login environment: PATH, XDG dirs; points `ash` to `.ashrc` via `$ENV` |
-| `.ashrc` | Prompt (`host` dim · `path` bold · `$` red), aliases, `GPG_TTY` |
-| `.tmux.conf` | Status bar, window list and pane borders in the palette; mouse copy goes to the X clipboard |
-| `.xinitrc` | X session: PipeWire, slstatus, wallpaper, ssh-agent and dwm inside one D-Bus session |
-| `.Xmodmap` | ThinkPad X13 only: Right Shift → Up (the physical Up key is broken) |
-| `.Xresources` | ThinkPad X13 only: `Xft.dpi` for the 13.3" 1080p panel |
-| `.config/btop/` | btop config + `faustzero1` theme: greyscale, red only when hot |
-| `.config/fastfetch/` | fastfetch config + `ridge.txt`: the FaustZero.One ridge as an ASCII logo, red keys |
-| `.config/nvim/init.lua` | Neovim: void background, dark statusline, red mode block |
-| `.config/kdeglobals` | KDE apps: FaustZero1 colours + `breeze-fz1` icons |
-| `.config/qt6ct/qt6ct.conf` | Qt apps: Fusion style, JetBrains Mono, `breeze-fz1` icons |
-| `.config/dolphinrc` | Dolphin settings |
-| `.local/share/color-schemes/FaustZero1.colors` | The KDE colour scheme `kdeglobals` is built from |
-| `scripts/breeze-fz1.sh` | Builds `breeze-fz1`: Breeze Dark with folders baked in `#660007`, so folder previews match |
-| `.local/bin/ramclean` | Drop page cache + `free -h`; from dmenu it opens itself in `st` |
-| `.local/share/wall/` | The FaustZero.One lockup wallpaper, set by `feh` in `.xinitrc` |
-| `etc/X11/xorg.conf.d/40-trackpoint.conf` | ThinkPad X13 only: TrackPoint accel (adaptive, `0.1`) + middle-button scroll |
-| `etc/libinput/local-overrides.quirks` | ThinkPad X13 only: Elantech TrackPoint range ×1.75 (this stick has no sysfs knobs) |
-| `install.sh` | Copies or links every file above into `$HOME`, then builds `breeze-fz1` |
+Programs, in .config:
 
-## Install
+    btop/           config and the faustzero1 theme
+    fastfetch/      config and the ridge logo in ASCII
+    nvim/init.lua   colours and a statusline, no plugins
+    kdeglobals      colours and icons for KDE apps
+    qt6ct/          style, font and icons for Qt apps
+    dolphinrc       Dolphin settings
 
-```sh
-git clone https://github.com/faustzero1/dotfiles.git ~/dotfiles
-cd ~/dotfiles
-./install.sh        # copy: your own files, safe to edit
-./install.sh -l     # link: for hacking on the repo itself
-```
+The rest:
 
-Existing files are moved to `<name>.bak` first.
-With `-l`, do not move or delete the repo: the links point into it.
+    .local/bin/ramclean             drop the page cache, then free -h
+    .local/share/color-schemes/     the KDE colour scheme
+    .local/share/wall/              the wallpaper
+    scripts/breeze-fz1.sh           builds breeze-fz1: Breeze Dark icons with
+                                    dark red folders
+    etc/                            TrackPoint settings (X13 only)
 
-> [!NOTE]
-> `.Xmodmap` and `.Xresources` are specific to my ThinkPad X13. On other
-> machines, remove them from the list in `install.sh`.
 
-### System files (ThinkPad X13 only)
+Requirements
+------------
+- a POSIX sh, tested with busybox ash
+- [dwm](https://github.com/faustzero1/dwm),
+  [st](https://github.com/faustzero1/st),
+  [dmenu](https://github.com/faustzero1/dmenu) and
+  [slstatus](https://github.com/faustzero1/slstatus)
+- tmux, neovim, btop, fastfetch, feh and xclip
+- PipeWire and WirePlumber, for sound
+- JetBrains Mono
+- qt6ct and breeze-icons, for the Qt and KDE theme
 
-`install.sh` never asks for root and never touches `etc/`. These files go to
-`/etc` and only fit the X13's Elantech TrackPoint, so copy them by hand if you
-want them:
+.xinitrc also starts url-bridge, which is not in this repo. Remove that line
+if you do not have it.
 
-```sh
-doas cp etc/X11/xorg.conf.d/40-trackpoint.conf /etc/X11/xorg.conf.d/
-doas mkdir -p /etc/libinput
-doas cp etc/libinput/local-overrides.quirks /etc/libinput/
-```
 
-Restart X afterwards.
+Installation
+------------
+    git clone https://github.com/faustzero1/dotfiles.git ~/dotfiles
+    cd ~/dotfiles
+    ./install.sh
 
-## Requirements
+This copies the files into your home directory. To link them instead, so that
+edits land in the repo:
 
-- POSIX `sh` (tested on busybox `ash`, Alpine Linux)
-- `tmux`, `xclip`, `feh`, `fastfetch`, `neovim`
-- [`faustzero1/st`](https://github.com/faustzero1/st) for the palette. Any other terminal works, it will just use its own colours.
-- For the Qt/KDE theme: `qt6ct`, `breeze-icons`, JetBrains Mono
+    ./install.sh -l
 
----
+With -l, do not move or delete the repo and edit the files there: busybox cp
+replaces a link in your home directory with a plain file.
 
-<sub>Keep Moving Forward.</sub>
+A file that is already there and differs is moved to `<name>.bak` first. Once
+you no longer need these backups, delete them with:
+
+    ./install.sh -c
+
+This removes the .bak files of the files listed in install.sh, nothing else.
+
+.Xmodmap and .Xresources are made for my ThinkPad X13. On another machine,
+remove them from the list in install.sh first.
+
+
+TrackPoint
+----------
+install.sh never asks for root and does not touch etc/. These files only fit
+the Elantech TrackPoint of the X13. To use them, copy them by hand and restart
+X:
+
+    doas mkdir -p /etc/X11/xorg.conf.d /etc/libinput
+    doas cp etc/X11/xorg.conf.d/40-trackpoint.conf /etc/X11/xorg.conf.d/
+    doas cp etc/libinput/local-overrides.quirks /etc/libinput/
+
+
+License
+-------
+GNU AGPL version 3, see LICENSE.
