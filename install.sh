@@ -2,13 +2,18 @@
 # Install the dotfiles into $HOME.
 #   ./install.sh      copy   (default: your own files, edit freely)
 #   ./install.sh -l   link   (maintainer: edits land in this repo)
+#   ./install.sh -c   clean  (delete the .bak files, install nothing)
 # A real file already in $HOME is moved to <name>.bak first,
 # unless it is identical to the one in this repo.
 set -eu
 cd "$(dirname "$0")"
 
-mode="copy"
-[ "${1:-}" = "-l" ] && mode="link"
+case "${1:-}" in
+"") mode="copy" ;;
+-l) mode="link" ;;
+-c) mode="clean" ;;
+*)  printf 'usage: %s [-l | -c]\n' "$0" >&2; exit 1 ;;
+esac
 
 for f in .profile .ashrc .tmux.conf .xinitrc .Xmodmap .Xresources .local/bin/ramclean \
 	.config/btop/btop.conf .config/btop/themes/faustzero1.theme \
@@ -18,6 +23,14 @@ for f in .profile .ashrc .tmux.conf .xinitrc .Xmodmap .Xresources .local/bin/ram
 	.config/nvim/init.lua \
 	.local/share/wall/fz1-lockup-1920x1080.png; do
 	dst="$HOME/$f"
+	if [ "$mode" = clean ]; then
+		# Only when the installed file is there: never delete the last copy.
+		if [ -f "$dst.bak" ] && [ -e "$dst" ]; then
+			rm -f "$dst.bak"
+			printf 'delete  %s.bak\n' "$f"
+		fi
+		continue
+	fi
 	mkdir -p "$(dirname "$dst")"
 	if [ -e "$dst" ] && [ ! -L "$dst" ] && ! cmp -s "$f" "$dst"; then
 		mv "$dst" "$dst.bak"
@@ -31,6 +44,7 @@ for f in .profile .ashrc .tmux.conf .xinitrc .Xmodmap .Xresources .local/bin/ram
 	fi
 	printf '%-6s  %s\n' "$mode" "$f"
 done
+[ "$mode" = clean ] && exit 0
 
 # Icons: breeze-fz1 is generated from the system Breeze Dark, not stored here.
 if [ -d /usr/share/icons/breeze-dark/places ]; then
