@@ -2,7 +2,8 @@
 # Install the dotfiles into $HOME.
 #   ./install.sh      copy   (default: your own files, edit freely)
 #   ./install.sh -l   link   (maintainer: edits land in this repo)
-# A real file already in $HOME is moved to <name>.bak first.
+# A real file already in $HOME is moved to <name>.bak first,
+# unless it is identical to the one in this repo.
 set -eu
 cd "$(dirname "$0")"
 
@@ -18,7 +19,7 @@ for f in .profile .ashrc .tmux.conf .xinitrc .Xmodmap .Xresources .local/bin/ram
 	.local/share/wall/fz1-lockup-1920x1080.png; do
 	dst="$HOME/$f"
 	mkdir -p "$(dirname "$dst")"
-	if [ -e "$dst" ] && [ ! -L "$dst" ]; then
+	if [ -e "$dst" ] && [ ! -L "$dst" ] && ! cmp -s "$f" "$dst"; then
 		mv "$dst" "$dst.bak"
 		printf 'backup  %s.bak\n' "$f"
 	fi
